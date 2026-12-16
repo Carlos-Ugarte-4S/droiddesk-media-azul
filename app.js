@@ -274,6 +274,18 @@ function updateHero(item) {
     elements.heroTaxonomy.append(group);
   }
   state.featured = item;
+  const source = (Array.isArray(item.sources) ? item.sources : []).find(entry => safeSourceUrl(entry.url));
+  if (source) {
+    elements.heroSource.href = safeSourceUrl(source.url);
+    elements.heroSource.target = "_blank";
+    elements.heroSource.rel = "noopener noreferrer";
+    elements.heroSource.referrerPolicy = "no-referrer";
+  } else {
+    elements.heroSource.href = "#catalogo";
+    elements.heroSource.removeAttribute("target");
+    elements.heroSource.removeAttribute("rel");
+    elements.heroSource.removeAttribute("referrerpolicy");
+  }
 }
 
 function validateCatalog(value) {
@@ -319,7 +331,6 @@ $(".main-nav").addEventListener("click", event => {
   renderCatalog();
 });
 elements.heroDetails.addEventListener("click", () => { if (state.featured) openDetails(state.featured); });
-elements.heroSource.addEventListener("click", () => { if (state.featured) openDetails(state.featured, { focusSources: true }); });
 elements.search.addEventListener("input", () => { state.query = elements.search.value; renderCatalog(); });
 $("#clear-filters").addEventListener("click", () => {
   window.DroidDeskCategoryFilters.resetFilters(state);
