@@ -25,8 +25,9 @@ test("Azul conserva la estructura de página y navegación de Rojo", () => {
 
 test("all category, card, detail-close, clear and featured controls have actions", () => {
   assert.match(app, /button\.addEventListener\("click"/);
-  assert.match(app, /card\.addEventListener\("click", \(\) => openDetails\(item\)\)/);
-  assert.match(app, /close\.addEventListener\("click", \(\) => elements\.dialog\.close\(\)\)/);
+  assert.match(app, /if \(catalogId === CURRENT_CATALOG_ID\) openDetails\(item\)/);
+  assert.match(app, /if \(state\.returnTo\) window\.location\.assign\(state\.returnTo\)/);
+  assert.match(app, /else elements\.dialog\.close\(\)/);
   assert.match(app, /\$\("#clear-filters"\)\.addEventListener\("click"/);
   assert.match(app, /elements\.heroDetails\.addEventListener\("click"/);
   assert.match(app, /elements\.dialog\.showModal\(\)/);
