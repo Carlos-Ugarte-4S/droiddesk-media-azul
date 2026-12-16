@@ -1,1 +1,40 @@
-{"schemaVersion":1,"title":"DroidDesk Media Azul","notice":"Catálogo independiente de DroidDesk Media Azul.","featuredId":null,"generatedAt":null,"categories":[],"genres":[],"media":[]}
+{
+  "schemaVersion": 1,
+  "title": "DroidDesk Media Azul",
+  "notice": "Vista previa local del catálogo DroidDesk Media Azul.",
+  "featuredId": "media-fd3dd0bcf90f5968",
+  "generatedAt": "2026-12-16T13:00:05.943Z",
+  "media": [
+    {
+      "id": "media-fd3dd0bcf90f5968",
+      "type": "pelicula",
+      "title": "Predator: Badlands",
+      "alt_title": "Predator: Badlands",
+      "year": 2025,
+      "rating": 7.1,
+      "description": "En un futuro lejano, Dek, un joven Predator rechazado por su propio clan, llega a un peligroso planeta donde deberá enfrentarse a criaturas mortales para demostrar su valor. Durante su misión conoce a Thia, una aliada inesperada con quien emprende una peligrosa aventura en busca del adversario definitivo.",
+      "status": "disponible",
+      "poster": "images/asset-5fdf0c750aef7c72d4a9bb79ce3dc3a71043ae2320ef849291c80c8888c49116.webp",
+      "backdrop": null,
+      "categories": [
+        "Ciencia ficcion"
+      ],
+      "genres": [
+        "Accion",
+        "Aventura"
+      ],
+      "sources": [
+        {
+          "provider": "es.cuevana4br.com",
+          "url": "https://es.cuevana4br.com/es/detail/movie/xruPGyxYrUUDuwRkhgFTB-Predator-Badlands",
+          "language": "Español Latino",
+          "audioVariant": "Doblaje Oficial",
+          "quality": "720p HD",
+          "subtitles": [
+            "Español"
+          ]
+        }
+      ]
+    }
+  ]
+}
