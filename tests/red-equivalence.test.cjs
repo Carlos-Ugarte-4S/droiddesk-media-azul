@@ -56,9 +56,13 @@ test("the global menu remains a three-catalog keyboard-accessible menu", () => {
   assert.equal((selector.match(/url:\s*"https:/g) || []).length, 3, "los tres destinos deben estar disponibles");
 });
 
-test("responsive layout retains the two-row horizontal category rail and card/detail breakpoints", () => {
-  assert.match(css, /grid-template-rows:\s*repeat\(2,/);
+test("responsive layout keeps one horizontally scrollable category row and card/detail breakpoints", () => {
+  assert.match(css, /\.filter-chips\s*\{[^}]*display:\s*flex/s);
+  assert.match(css, /\.filter-chips\s*\{[^}]*flex-wrap:\s*nowrap/s);
   assert.match(css, /\.filter-chips\s*\{[^}]*overflow-x:\s*auto/s);
+  assert.match(css, /\.filter-chips\s*\{[^}]*overflow-y:\s*hidden/s);
+  assert.match(css, /\.filter-chip\s*\{[^}]*flex:\s*0\s+0\s+auto/s);
+  assert.doesNotMatch(css, /\.filter-chips\s*\{[^}]*grid-template-rows/s);
   assert.match(css, /@media\s*\(max-width:\s*680px\)/);
   assert.match(css, /@media\s*\(min-width:\s*760px\)/);
   assert.match(css, /@media\s*\(min-width:\s*1080px\)/);
