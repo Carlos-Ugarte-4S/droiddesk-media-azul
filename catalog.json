@@ -3,7 +3,7 @@
   "title": "DroidDesk Media Azul",
   "notice": "Vista previa local del catálogo DroidDesk Media Azul.",
   "featuredId": "media-fd3dd0bcf90f5968",
-  "generatedAt": "2026-12-16T13:07:45.273Z",
+  "generatedAt": "2026-12-16T16:07:53.159Z",
   "media": [
     {
       "id": "media-fd3dd0bcf90f5968",
@@ -58,6 +58,37 @@
         {
           "provider": "ver.123pelicula.com",
           "url": "https://ver.123pelicula.com/es/detail/drama/ZnDUApYYiGkYASCNwdyow-SpongeBob-SquarePants-Season-1/1",
+          "language": "Español Latino",
+          "audioVariant": "Doblaje Oficial",
+          "quality": "720p HD",
+          "subtitles": [
+            "Español"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "media-adb1c3ff7f584cc3",
+      "type": "pelicula",
+      "title": "Iron Man",
+      "alt_title": "Iron Man:",
+      "year": 2008,
+      "rating": 8.3,
+      "description": "Tony Stark, un brillante multimillonario e inventor, es secuestrado por una organización terrorista. Durante su cautiverio construye una armadura de alta tecnología para escapar. Al regresar a casa, decide utilizar su invento para combatir el mal y convertirse en Iron Man.",
+      "status": "disponible",
+      "poster": "images/asset-7f922cc8c596ee4660fd21384d92e8994dc9d0cdeb544fcf1f2275dd6f18df23.jpg",
+      "backdrop": null,
+      "categories": [
+        "Superheroes"
+      ],
+      "genres": [
+        "Accion",
+        "Ciencia ficcion"
+      ],
+      "sources": [
+        {
+          "provider": "ww1.123fimsfree.com",
+          "url": "https://ww1.123flmsfree.com/es/detail/movie/ySmK3WRAZhY9VQR4m8BRw-Iron-Man",
           "language": "Español Latino",
           "audioVariant": "Doblaje Oficial",
           "quality": "720p HD",
