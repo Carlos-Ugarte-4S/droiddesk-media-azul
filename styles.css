@@ -33,6 +33,22 @@ a { color: inherit; }
 .brand-copy strong { color: #fff; font-weight: 850; }
 .brand-copy > span { color: var(--blue-light); font-weight: 350; }
 .brand { position: relative; }
+.catalog-selector-trigger { display: inline-flex; align-items: center; gap: 11px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.catalog-selector-trigger:focus-visible { outline: 2px solid var(--blue-light); outline-offset: 3px; }
+.catalog-selector-chevron { width: 9px; height: 9px; flex: 0 0 9px; margin: 0 0 4px 0; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) scale(.72); transition: transform .14s ease; }
+.catalog-selector-trigger[aria-expanded="true"] .catalog-selector-chevron { transform: rotate(225deg) scale(.72); margin-bottom: -2px; }
+.catalog-selector-menu[hidden] { display: none; }
+.catalog-selector-menu { position: absolute; z-index: 20; top: calc(100% + 10px); left: 0; width: min(246px, calc(100vw - 30px)); padding: 7px; border: 1px solid var(--line); border-radius: 13px; background: rgba(15, 23, 42, .98); box-shadow: 0 16px 40px rgba(0, 0, 0, .42); backdrop-filter: blur(16px); }
+.catalog-selector-option { display: flex; width: 100%; min-height: 42px; align-items: center; gap: 10px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: #cbd5e1; font: inherit; font-size: 12px; text-align: left; text-decoration: none; cursor: pointer; }
+.catalog-selector-option:hover, .catalog-selector-option:focus-visible { outline: 0; background: rgba(59, 130, 246, .13); color: #f8fafc; }
+.catalog-selector-option[aria-current="page"] { color: #f8fafc; cursor: default; }
+.catalog-selector-option:disabled { color: #64748b; cursor: not-allowed; }
+.catalog-selector-dot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; }
+.catalog-selector-dot--verde { background: #34d399; }
+.catalog-selector-dot--rojo { background: #f87171; }
+.catalog-selector-dot--azul { background: #60a5fa; }
+.catalog-selector-status { margin-left: auto; color: var(--blue-light); font-size: 9px; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
+.catalog-selector-option:focus-visible { box-shadow: inset 0 0 0 2px var(--blue-light); }
 .main-nav { display: flex; height: 72px; align-items: center; gap: 5px; }
 .nav-button { position: relative; height: 100%; padding: 0 15px; border: 0; background: transparent; color: #94a3b8; font-size: 13px; font-weight: 600; cursor: pointer; transition: color .18s; }
 .nav-button:hover, .nav-button.is-active { color: #f8fafc; }
