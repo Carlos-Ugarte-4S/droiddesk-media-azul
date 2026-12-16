@@ -10,7 +10,6 @@ const elements = {
   count: $("#result-count"),
   search: $("#search"),
   filters: $("#category-filters"),
-  genres: $("#genre-filters"),
   empty: $("#empty-state"),
   emptyTitle: $("#empty-state h3"),
   emptyDescription: $("#empty-state p"),
@@ -18,7 +17,6 @@ const elements = {
   detail: $("#detail-content"),
   error: $("#load-error"),
   hero: $("#hero"),
-  heroPoster: $("#hero-poster"),
   heroTitle: $("#hero-title"),
   heroAltTitle: $("#hero-alt-title"),
   heroDescription: $("#hero-description"),
@@ -93,7 +91,6 @@ function posterNode(item, className = "poster-image") {
 
 function renderFilters() {
   elements.filters.replaceChildren();
-  elements.genres.replaceChildren();
   const categories = window.DroidDeskCategoryFilters.getCategoriesForType(state.catalog, state.type);
   const addChip = (label, value) => {
     const button = text("button", `filter-chip${state.category === value ? " is-active" : ""}`, label);
@@ -109,9 +106,6 @@ function renderFilters() {
   };
   addChip("Todas las categorías", "all");
   categories.forEach(category => addChip(category, category));
-  const genres = window.DroidDeskCategoryFilters.getGenresForType(state.catalog, state.type);
-  const addGenre = (label, value) => { const button = text("button", `filter-chip${state.genre === value ? " is-active" : ""}`, label); button.type = "button"; button.setAttribute("aria-pressed", String(state.genre === value)); button.addEventListener("click", () => { state.genre = value; renderFilters(); renderCatalog(); }); elements.genres.append(button); };
-  if (genres.length) { addGenre("Todos los géneros", "all"); genres.forEach(genre => addGenre(genre, genre)); }
 }
 
 function createCard(item) {
@@ -172,7 +166,7 @@ function addTags(parent, values) {
   parent.append(tags);
 }
 
-function openDetails(item) {
+function openDetails(item, { focusSources = false } = {}) {
   elements.detail.replaceChildren();
   const hero = document.createElement("section");
   hero.className = "detail-hero";
@@ -217,6 +211,8 @@ function openDetails(item) {
   addTags(taxonomy, item.genres);
   const sources = document.createElement("section");
   sources.className = "detail-section";
+  sources.id = "detail-sources";
+  sources.tabIndex = -1;
   sources.append(text("h3", "", "Fuentes disponibles"));
   const sourceList = document.createElement("div");
   sourceList.className = "source-list";
@@ -244,15 +240,17 @@ function openDetails(item) {
   body.append(taxonomy, sources);
   elements.detail.append(hero, body);
   elements.dialog.showModal();
-  close.focus();
+  if (focusSources) {
+    sources.scrollIntoView({ block: "nearest" });
+    sources.focus({ preventScroll: true });
+  } else {
+    close.focus();
+  }
 }
 
 function updateHero(item) {
   if (!item) return;
   elements.hero.hidden = false;
-  elements.heroPoster.replaceChildren(posterNode(item, "featured-poster-image"));
-  const poster = elements.heroPoster.querySelector("img");
-  if (poster) poster.loading = "eager";
   elements.heroTitle.textContent = item.title;
   elements.heroAltTitle.hidden = typeof item.alt_title !== "string" || !item.alt_title.trim();
   elements.heroAltTitle.textContent = elements.heroAltTitle.hidden ? "" : item.alt_title;
@@ -276,15 +274,6 @@ function updateHero(item) {
     elements.heroTaxonomy.append(group);
   }
   state.featured = item;
-  const source = (item.sources || []).find(entry => safeSourceUrl(entry.url));
-  if (source) {
-    elements.heroSource.href = safeSourceUrl(source.url);
-    elements.heroSource.target = "_blank";
-    elements.heroSource.rel = "noopener noreferrer";
-    elements.heroSource.referrerPolicy = "no-referrer";
-  } else {
-    elements.heroSource.href = "#catalogo";
-  }
 }
 
 function validateCatalog(value) {
@@ -330,6 +319,7 @@ $(".main-nav").addEventListener("click", event => {
   renderCatalog();
 });
 elements.heroDetails.addEventListener("click", () => { if (state.featured) openDetails(state.featured); });
+elements.heroSource.addEventListener("click", () => { if (state.featured) openDetails(state.featured, { focusSources: true }); });
 elements.search.addEventListener("input", () => { state.query = elements.search.value; renderCatalog(); });
 $("#clear-filters").addEventListener("click", () => {
   window.DroidDeskCategoryFilters.resetFilters(state);

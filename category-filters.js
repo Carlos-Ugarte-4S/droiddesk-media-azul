@@ -13,9 +13,16 @@
       return true;
     });
 
-    return [...new Set(matchingMedia.flatMap(item =>
-      Array.isArray(item.categories) ? item.categories.filter(value => typeof value === "string") : []
-    ))].sort((a, b) => a.localeCompare(b, "es"));
+    const labelsByKey = new Map();
+    matchingMedia.forEach(item => {
+      if (!Array.isArray(item.categories)) return;
+      item.categories.forEach(value => {
+        if (typeof value !== "string") return;
+        const label = value.trim().replace(/\s+/g, " ");
+        if (label && !labelsByKey.has(label)) labelsByKey.set(label, label);
+      });
+    });
+    return [...labelsByKey.values()].sort((a, b) => a.localeCompare(b, "es"));
   }
 
   function getGenresForType(media, type) {
@@ -30,7 +37,10 @@
       const isMovie = item.type === "pelicula";
       const typeMatches = type === "all" || (type === "pelicula" ? isMovie : type === "series" ? !isMovie : false);
       const categories = Array.isArray(item.categories) ? item.categories : [];
-      const categoryMatches = category === "all" || categories.includes(category);
+      const categoryKey = String(category).trim().replace(/\s+/g, " ");
+      const categoryMatches = category === "all" || categories.some(value =>
+        typeof value === "string" && value.trim().replace(/\s+/g, " ") === categoryKey
+      );
       const genres = Array.isArray(item.genres) ? item.genres : [];
       const genreMatches = genre === "all" || genres.includes(genre);
       const searchText = `${item.title || ""} ${item.description || ""} ${(Array.isArray(item.genres) ? item.genres : []).join(" ")}`
