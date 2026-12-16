@@ -3,7 +3,7 @@
   "title": "DroidDesk Media Azul",
   "notice": "Vista previa local del catálogo DroidDesk Media Azul.",
   "featuredId": "media-fd3dd0bcf90f5968",
-  "generatedAt": "2026-12-16T13:00:05.943Z",
+  "generatedAt": "2026-12-16T13:07:45.273Z",
   "media": [
     {
       "id": "media-fd3dd0bcf90f5968",
@@ -27,6 +27,37 @@
         {
           "provider": "es.cuevana4br.com",
           "url": "https://es.cuevana4br.com/es/detail/movie/xruPGyxYrUUDuwRkhgFTB-Predator-Badlands",
+          "language": "Español Latino",
+          "audioVariant": "Doblaje Oficial",
+          "quality": "720p HD",
+          "subtitles": [
+            "Español"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "media-1057ee3cbda23cac",
+      "type": "serie_animada",
+      "title": "Bob Esponja",
+      "alt_title": "Bob Esponja: La serie",
+      "year": 1999,
+      "rating": 6.8,
+      "description": "Bob Esponja es una alegre esponja marina que vive en una piña bajo el mar, en Fondo de Bikini. Junto a su mejor amigo Patricio, su vecino Calamardo y sus demás compañeros, vive divertidas aventuras mientras trabaja en el restaurante Krustáceo Krujiente.",
+      "status": "disponible",
+      "poster": "images/asset-cd46d0d7d8f819d060cd7b25dfa9cad1451a332a1e540ce7ecbf9c39080b0ba1.webp",
+      "backdrop": null,
+      "categories": [
+        "Clásicos de animación"
+      ],
+      "genres": [
+        "Aventura",
+        "Infantil"
+      ],
+      "sources": [
+        {
+          "provider": "ver.123pelicula.com",
+          "url": "https://ver.123pelicula.com/es/detail/drama/ZnDUApYYiGkYASCNwdyow-SpongeBob-SquarePants-Season-1/1",
           "language": "Español Latino",
           "audioVariant": "Doblaje Oficial",
           "quality": "720p HD",
