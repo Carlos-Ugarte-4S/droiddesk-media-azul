@@ -6,8 +6,9 @@ const globalCatalogLoader = window.DroidDeskGlobalSearch.createCatalogLoader();
 const state = {
   catalog: [], featured: null, type: "all", category: "all", genre: "all", query: "",
   categoryByType: { all: "all", pelicula: "all", series: "all" },
-  externalCatalogs: [], externalLoadPromise: null, externalLoadFailed: false, returnTo: null
+  externalCatalogs: [], externalLoadPromise: null, externalLoadFailed: false, returnTo: null, activeDetailId: null
 };
+const playbackReturn = window.DroidDeskPlaybackReturn.createPlaybackReturn(CURRENT_CATALOG_ID, window.sessionStorage);
 const $ = (selector, root = document) => root.querySelector(selector);
 const elements = {
   grid: $("#catalog-grid"),
@@ -204,6 +205,7 @@ function addTags(parent, values) {
 }
 
 function openDetails(item, { focusSources = false } = {}) {
+  state.activeDetailId = String(item.id);
   elements.detail.replaceChildren();
   const hero = document.createElement("section");
   hero.className = "detail-hero";
@@ -221,8 +223,11 @@ function openDetails(item, { focusSources = false } = {}) {
   close.type = "button";
   close.setAttribute("aria-label", "Cerrar detalles");
   close.addEventListener("click", () => {
-    if (state.returnTo) window.location.assign(state.returnTo);
-    else elements.dialog.close();
+    if (state.returnTo) {
+      state.activeDetailId = null;
+      playbackReturn.clear();
+      window.location.assign(state.returnTo);
+    } else elements.dialog.close();
   });
   const heading = document.createElement("div");
   heading.className = "detail-heading";
@@ -270,7 +275,7 @@ function openDetails(item, { focusSources = false } = {}) {
     if (metadata) info.append(text("span", "detail-muted", metadata));
     const link = text("a", "source-link", "Abrir enlace ↗");
     link.href = safeSourceUrl(source.url);
-    link.target = "_blank";
+    link.target = "_self";
     link.rel = "noopener noreferrer";
     link.referrerPolicy = "no-referrer";
     row.append(info, link);
@@ -317,7 +322,7 @@ function updateHero(item) {
   const source = (Array.isArray(item.sources) ? item.sources : []).find(entry => safeSourceUrl(entry.url));
   if (source) {
     elements.heroSource.href = safeSourceUrl(source.url);
-    elements.heroSource.target = "_blank";
+    elements.heroSource.target = "_self";
     elements.heroSource.rel = "noopener noreferrer";
     elements.heroSource.referrerPolicy = "no-referrer";
   } else {
@@ -335,6 +340,20 @@ function validateCatalog(value) {
   ));
 }
 
+function restorePlaybackState(catalog) {
+  const snapshot = playbackReturn.consume(catalog.media);
+  if (!snapshot) return null;
+  state.type = snapshot.type;
+  state.category = snapshot.category;
+  state.categoryByType = snapshot.categoryByType;
+  state.query = snapshot.query;
+  if ("genre" in state) state.genre = snapshot.genre;
+  elements.search.value = state.query;
+  const activeType = $(`.main-nav [data-type="${state.type}"]`);
+  if (activeType) { $(".main-nav .is-active")?.classList.remove("is-active"); activeType.classList.add("is-active"); }
+  return snapshot;
+}
+
 async function start() {
   try {
     const response = await fetch("catalog.json", { cache: "no-store" });
@@ -342,9 +361,10 @@ async function start() {
     const catalog = await response.json();
     if (!validateCatalog(catalog)) throw new Error("catalog_invalid");
     state.catalog = catalog.media;
+    const playbackSnapshot = restorePlaybackState(catalog);
     const navigation = window.DroidDeskGlobalSearch.readNavigation(window.location.href);
     state.returnTo = navigation.returnTo;
-    if (navigation.state) {
+    if (navigation.state && !playbackSnapshot) {
       state.type = navigation.state.type;
       state.category = navigation.state.category;
       state.genre = navigation.state.genre;
@@ -360,12 +380,14 @@ async function start() {
     const featured = window.DroidDeskCategoryFilters.getFeaturedMedia(catalog);
     if (featured) updateHero(featured);
     else elements.hero.hidden = true;
-    if (navigation.mediaId) {
-      const target = state.catalog.find(item => String(item.id) === navigation.mediaId);
+    const mediaIdToOpen = playbackSnapshot?.mediaId || navigation.mediaId;
+    if (mediaIdToOpen) {
+      const target = state.catalog.find(item => String(item.id) === mediaIdToOpen);
       if (target) openDetails(target);
     }
-    if (navigation.state) {
-      const restoreScroll = () => window.scrollTo(0, navigation.state.scrollY);
+    const scrollToRestore = playbackSnapshot?.scrollY ?? navigation.state?.scrollY;
+    if (scrollToRestore != null) {
+      const restoreScroll = () => requestAnimationFrame(() => window.scrollTo(0, scrollToRestore));
       if (state.externalLoadPromise) state.externalLoadPromise.finally(restoreScroll);
       else restoreScroll();
     }
@@ -408,6 +430,17 @@ $("#clear-filters").addEventListener("click", () => {
 });
 elements.dialog.addEventListener("click", event => {
   if (event.target === elements.dialog) elements.dialog.close();
+});
+elements.dialog.addEventListener("close", () => { state.activeDetailId = null; });
+window.addEventListener("pagehide", () => {
+  if (!elements.dialog.open || !state.activeDetailId) return;
+  playbackReturn.capture({
+    mediaId: state.activeDetailId, query: state.query, type: state.type, category: state.category,
+    genre: typeof state.genre === "string" ? state.genre : "all", categoryByType: state.categoryByType, scrollY: window.scrollY
+  });
+});
+window.addEventListener("pageshow", event => {
+  if (event.persisted) playbackReturn.clear();
 });
 document.addEventListener("keydown", event => {
   if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
